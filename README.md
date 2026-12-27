@@ -62,6 +62,10 @@ Los scripts SQL se encuentran diseñados para validar la existencia previa de ob
 7. **`07_InsertsDatosPrueba.sql`**
    * Inserta registros iniciales de prueba por cada tabla de negocio para facilitar la validación inmediata del sistema.
 
+### Ubicación de Scripts
+
+Los Scripts SQL de la base de datos están ubicados dentro del proyecto `GestionCalificaciones.Models`, específicamente en la carpeta denominada `ScriptsBD`.
+
 ---
 
 ## Configuración de la cadena de conexión

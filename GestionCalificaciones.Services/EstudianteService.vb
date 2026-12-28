@@ -1,17 +1,15 @@
-﻿Imports System.Configuration
-Imports System.Data
+﻿Imports System.Data
 Imports System.Data.SqlClient
 Imports GestionCalificaciones.Models.GestionCalificaciones.Models
+Imports GestionCalificaciones.Utilities
 
 Namespace GestionCalificaciones.Services
     Public Class EstudianteService
 
-        Private ReadOnly _cadenaConexion As String = ConfigurationManager.ConnectionStrings("GestionCalificaciones").ConnectionString
-
         Public Function ConsultarEstudiantes() As List(Of EstudianteModel)
             Dim resultados As New List(Of EstudianteModel)
 
-            Using conexion As New SqlConnection(_cadenaConexion)
+            Using conexion As New SqlConnection(ConexionBD.CadenaConexion)
                 Using comando As New SqlCommand("dbo.SP_Estudiante_CRUD", conexion)
                     comando.CommandType = CommandType.StoredProcedure
                     comando.Parameters.Add("@Operacion", SqlDbType.VarChar).Value = "CONSULTAR"
@@ -37,7 +35,7 @@ Namespace GestionCalificaciones.Services
         End Function
 
         Public Sub InsertarEstudiante(estudiante As EstudianteModel)
-            Using conexion As New SqlConnection(_cadenaConexion)
+            Using conexion As New SqlConnection(ConexionBD.CadenaConexion)
                 Using comando As New SqlCommand("dbo.SP_Estudiante_CRUD", conexion)
                     comando.CommandType = CommandType.StoredProcedure
 
@@ -55,7 +53,7 @@ Namespace GestionCalificaciones.Services
         End Sub
 
         Public Sub ActualizarEstudiante(estudiante As EstudianteModel)
-            Using conexion As New SqlConnection(_cadenaConexion)
+            Using conexion As New SqlConnection(ConexionBD.CadenaConexion)
                 Using comando As New SqlCommand("dbo.SP_Estudiante_CRUD", conexion)
                     comando.CommandType = CommandType.StoredProcedure
 
@@ -78,7 +76,7 @@ Namespace GestionCalificaciones.Services
             Dim cantidad As Integer = 0
             Dim query As String = "SELECT COUNT(1) FROM dbo.Calificacion WHERE IdEstudiante = @IdEstudiante"
 
-            Using conexion As New SqlConnection(_cadenaConexion)
+            Using conexion As New SqlConnection(ConexionBD.CadenaConexion)
                 Using comando As New SqlCommand(query, conexion)
                     comando.Parameters.Add("@IdEstudiante", SqlDbType.Int).Value = idEstudiante
                     conexion.Open()
@@ -91,7 +89,7 @@ Namespace GestionCalificaciones.Services
 
         ' Elimina el estudiante y, si se solicita, primero elimina sus calificaciones en una transacción
         Public Sub EliminarEstudiante(idEstudiante As Integer, eliminarCalificaciones As Boolean)
-            Using conexion As New SqlConnection(_cadenaConexion)
+            Using conexion As New SqlConnection(ConexionBD.CadenaConexion)
                 conexion.Open()
                 Using transaccion As SqlTransaction = conexion.BeginTransaction()
                     Try

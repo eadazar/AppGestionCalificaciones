@@ -109,6 +109,10 @@
       <Project>{c2013d20-79f3-4675-9963-86518bf21e30}</Project>
       <Name>GestionCalificaciones.Models</Name>
     </ProjectReference>
+    <ProjectReference Include="..\GestionCalificaciones.Utilities\GestionCalificaciones.Utilities.vbproj">
+      <Project>{69a75881-6f99-48c3-a4df-261eb10bf9aa}</Project>
+      <Name>GestionCalificaciones.Utilities</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

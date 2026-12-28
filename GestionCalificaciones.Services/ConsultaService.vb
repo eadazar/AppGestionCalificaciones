@@ -1,18 +1,16 @@
-﻿Imports System.Configuration
-Imports System.Data
+﻿Imports System.Data
 Imports System.Data.SqlClient
 Imports GestionCalificaciones.Models.GestionCalificaciones.Models
+Imports GestionCalificaciones.Utilities
 
 Namespace GestionCalificaciones.Services
     Public Class ConsultaService
-
-        Private ReadOnly _cadenaConexion As String = ConfigurationManager.ConnectionStrings("GestionCalificaciones").ConnectionString
 
         Public Function ConsultarCalificacionesMinimas(notaMinima As Decimal) As List(Of ConsultaModel)
 
             Dim resultados As New List(Of ConsultaModel)
 
-            Using conexion As New SqlConnection(_cadenaConexion)
+            Using conexion As New SqlConnection(ConexionBD.CadenaConexion)
                 Using comando As New SqlCommand("dbo.SP_ConsultarEstudiantesCalificacionMinima", conexion)
                     comando.CommandType = CommandType.StoredProcedure
 

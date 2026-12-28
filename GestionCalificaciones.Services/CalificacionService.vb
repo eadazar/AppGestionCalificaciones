@@ -1,17 +1,15 @@
-﻿Imports System.Configuration
-Imports System.Data
+﻿Imports System.Data
 Imports System.Data.SqlClient
 Imports GestionCalificaciones.Models.GestionCalificaciones.Models
+Imports GestionCalificaciones.Utilities
 
 Namespace GestionCalificaciones.Services
     Public Class CalificacionService
 
-        Private ReadOnly _cadenaConexion As String = ConfigurationManager.ConnectionStrings("GestionCalificaciones").ConnectionString
-
         Public Function ConsultarCalificaciones() As List(Of CalificacionModel)
             Dim resultados As New List(Of CalificacionModel)
 
-            Using conexion As New SqlConnection(_cadenaConexion)
+            Using conexion As New SqlConnection(ConexionBD.CadenaConexion)
                 Using comando As New SqlCommand("dbo.SP_Calificacion_CRUD", conexion)
                     comando.CommandType = CommandType.StoredProcedure
                     comando.Parameters.Add("@Operacion", SqlDbType.VarChar).Value = "CONSULTAR"
@@ -42,7 +40,7 @@ Namespace GestionCalificaciones.Services
 
         ' Valida unicidad compuesta: IdEstudiante + IdMateria + Periodo (excluyendo el Id actual al editar)
         Public Function ExisteCalificacion(ByVal idEstudiante As Integer, ByVal idMateria As Integer, ByVal periodo As String, Optional ByVal idExcluir As Integer = 0) As Boolean
-            Using conexion As New SqlConnection(_cadenaConexion)
+            Using conexion As New SqlConnection(ConexionBD.CadenaConexion)
                 Using comando As New SqlCommand("dbo.SP_Calificacion_CRUD", conexion)
                     comando.CommandType = CommandType.StoredProcedure
                     comando.Parameters.Add("@Operacion", SqlDbType.VarChar, 20).Value = "CONSULTAR"
@@ -66,7 +64,7 @@ Namespace GestionCalificaciones.Services
         End Function
 
         Public Sub InsertarCalificacion(ByVal modelo As CalificacionModel)
-            Using conexion As New SqlConnection(_cadenaConexion)
+            Using conexion As New SqlConnection(ConexionBD.CadenaConexion)
                 Using comando As New SqlCommand("dbo.SP_Calificacion_CRUD", conexion)
                     comando.CommandType = CommandType.StoredProcedure
                     comando.Parameters.Add("@Operacion", SqlDbType.VarChar, 20).Value = "INSERTAR"
@@ -88,7 +86,7 @@ Namespace GestionCalificaciones.Services
         End Sub
 
         Public Sub ActualizarCalificacion(ByVal modelo As CalificacionModel)
-            Using conexion As New SqlConnection(_cadenaConexion)
+            Using conexion As New SqlConnection(ConexionBD.CadenaConexion)
                 Using comando As New SqlCommand("dbo.SP_Calificacion_CRUD", conexion)
                     comando.CommandType = CommandType.StoredProcedure
                     comando.Parameters.Add("@Operacion", SqlDbType.VarChar, 20).Value = "ACTUALIZAR"
@@ -111,7 +109,7 @@ Namespace GestionCalificaciones.Services
         End Sub
 
         Public Sub EliminarCalificacion(ByVal id As Integer)
-            Using conexion As New SqlConnection(_cadenaConexion)
+            Using conexion As New SqlConnection(ConexionBD.CadenaConexion)
                 Using comando As New SqlCommand("dbo.SP_Calificacion_CRUD", conexion)
                     comando.CommandType = CommandType.StoredProcedure
                     comando.Parameters.Add("@Operacion", SqlDbType.VarChar, 20).Value = "ELIMINAR"

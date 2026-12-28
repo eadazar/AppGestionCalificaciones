@@ -18,3 +18,101 @@ select,
 textarea {
     max-width: 280px;
 }
+
+
+.admin-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    height: 360px;
+    border-radius: 4px;
+    padding: 32px 22px;
+    color: #ffffff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    margin-bottom: 20px;
+}
+
+    .admin-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+/* Colores sólidos por tarjeta */
+.card-azul {
+    background-color: #0d6efd;
+    border: 2px solid #0d6efd;
+}
+
+.card-gris {
+    background-color: #6c757d;
+    border: 2px solid #6c757d;
+}
+
+.card-verde {
+    background-color: #198754;
+    border: 2px solid #198754;
+}
+
+.card-rojo {
+    background-color: #dc3545;
+    border: 2px solid #dc3545;
+}
+
+.admin-card-icon {
+    font-size: 3.4rem;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.admin-card h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 10px 0;
+    color: #ffffff;
+}
+
+.admin-card p {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.admin-card-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #ffffff;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none !important;
+    transition: opacity 0.2s ease;
+}
+
+    .admin-card-btn:hover {
+        opacity: 0.9;
+    }
+
+/* Color del texto del botón acorde al fondo de su tarjeta */
+.card-azul .admin-card-btn {
+    color: #0d6efd !important;
+}
+
+.card-gris .admin-card-btn {
+    color: #6c757d !important;
+}
+
+.card-verde .admin-card-btn {
+    color: #198754 !important;
+}
+
+.card-rojo .admin-card-btn {
+    color: #dc3545 !important;
+}

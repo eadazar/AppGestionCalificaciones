@@ -11,7 +11,7 @@ End Code
     </section>
 
     <div class="row">
-        <!-- Tarjeta 1: Estudiantes (Azul) -->
+        
         <div class="col-md-3 col-sm-6">
             <div class="admin-card card-azul">
                 <div>
@@ -19,11 +19,10 @@ End Code
                     <h3>Estudiantes</h3>
                     <p>Registra, edita y administra el listado general de alumnos.</p>
                 </div>
-                <a href="@Url.Action("Index", "Estudiante")" class="admin-card-btn btn btn-primary btn-block">Gestionar</a>
+                <a href="@Url.Action("Index", "Estudiante")" class="btn btn-primary btn-block">Gestionar</a>
             </div>
         </div>
-
-        <!-- Tarjeta 2: Materias (Gris) -->
+                
         <div class="col-md-3 col-sm-6">
             <div class="admin-card card-gris">
                 <div>
@@ -31,11 +30,10 @@ End Code
                     <h3>Materias</h3>
                     <p>Organiza las asignaturas disponibles y sus contenidos.</p>
                 </div>
-                <a href="@Url.Action("Index", "Materia")" class="admin-card-btn btn btn-success btn-block">Gestionar</a>
+                <a href="@Url.Action("Index", "Materia")" class="btn btn-success btn-block">Gestionar</a>
             </div>
         </div>
-
-        <!-- Tarjeta 3: Calificaciones (Verde) -->
+                
         <div class="col-md-3 col-sm-6">
             <div class="admin-card card-verde">
                 <div>
@@ -43,11 +41,10 @@ End Code
                     <h3>Calificaciones</h3>
                     <p>Asigna y actualiza las notas obtenidas por cada estudiante en sus materias.</p>
                 </div>
-                <a href="@Url.Action("Index", "Calificacion")" class="admin-card-btn btn btn-secondary btn-block">Gestionar</a>
+                <a href="@Url.Action("Index", "Calificacion")" class="btn btn-secondary btn-block">Gestionar</a>
             </div>
         </div>
-
-        <!-- Tarjeta 4: Consulta (Rojo) -->
+                
         <div class="col-md-3 col-sm-6">
             <div class="admin-card card-rojo">
                 <div>
@@ -55,7 +52,7 @@ End Code
                     <h3>Notas &ge; 5.0</h3>
                     <p>Consulta los estudiantes con al menos una calificación mayor o igual a 5.0.</p>
                 </div>
-                <a href="@Url.Action("Index", "Consulta")" class="admin-card-btn btn btn-danger btn-block">Consultar</a>
+                <a href="@Url.Action("Index", "Consulta")" class="btn btn-danger btn-block">Consultar</a>
             </div>
         </div>
     </div>

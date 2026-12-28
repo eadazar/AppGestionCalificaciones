@@ -81,38 +81,3 @@ textarea {
     line-height: 1.5;
     margin: 0;
 }
-
-.admin-card-btn {
-    display: inline-block;
-    width: 100%;
-    padding: 12px 20px;
-    background-color: #ffffff;
-    border-radius: 50px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    text-decoration: none !important;
-    transition: opacity 0.2s ease;
-}
-
-    .admin-card-btn:hover {
-        opacity: 0.9;
-    }
-
-/* Color del texto del botón acorde al fondo de su tarjeta */
-.card-azul .admin-card-btn {
-    color: #0d6efd !important;
-}
-
-.card-gris .admin-card-btn {
-    color: #6c757d !important;
-}
-
-.card-verde .admin-card-btn {
-    color: #198754 !important;
-}
-
-.card-rojo .admin-card-btn {
-    color: #dc3545 !important;
-}
